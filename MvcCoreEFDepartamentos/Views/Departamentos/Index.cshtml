@@ -1,0 +1,40 @@
+﻿@model List<Dept>
+
+@{
+    ViewData["Title"] = "Departamentos";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-light text-secondary">Departamentos</h2>
+        <a asp-controller="Departamentos" asp-action="create" class="btn btn-sm btn-outline-secondary">Nuevo</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="border-bottom">
+                <tr class="text-muted">
+                    <th scope="col" class="fw-normal">Número</th>
+                    <th scope="col" class="fw-normal">Nombre</th>
+                    <th scope="col" class="fw-normal">Ubicación</th>
+                    <th scope="col" class="fw-normal">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dept in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@dept.DeptNo</td>
+                        <td>@dept.Nombre</td>
+                        <td class="text-muted">@dept.Loc</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@dept.DeptNo" class="text-decoration-none text-secondary me-2">Detalles</a>
+                            <a asp-action="edit" asp-route-id="@dept.DeptNo" class="text-decoration-none text-secondary me-2">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@dept.DeptNo" class="text-decoration-none text-muted text-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

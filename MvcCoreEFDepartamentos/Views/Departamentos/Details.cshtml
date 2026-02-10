@@ -1,0 +1,42 @@
+﻿@model Dept
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <div class="mb-4">
+                <a asp-action="Index" class="text-decoration-none text-muted">
+                    <i class="bi bi-arrow-left"></i> Volver a la lista
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white border-0 py-4">
+                    <h3 class="mb-0 fw-light">Detalles del Departamento</h3>
+                </div>
+                
+                <div class="card-body p-4">
+                    <div class="mb-4 pb-3 border-bottom">
+                        <label class="text-uppercase text-muted small fw-semibold mb-2">Número de Departamento</label>
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-danger fs-5 px-3 py-2">@Model.DeptNo</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 pb-3 border-bottom">
+                        <label class="text-uppercase text-muted small fw-semibold mb-2">Nombre</label>
+                        <p class="fs-4 text-dark mb-0 fw-normal">@Model.Nombre</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="text-uppercase text-muted small fw-semibold mb-2">Ubicación</label>
+                        <p class="fs-5 text-secondary mb-0">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> @Model.Loc
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
